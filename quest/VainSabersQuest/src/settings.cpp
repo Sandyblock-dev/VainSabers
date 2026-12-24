@@ -1,5 +1,6 @@
 #include "settings.hpp"
 
+#include "main.hpp"
 #include "bsml/shared/BSML-Lite.hpp"
 #include "bsml/shared/BSML.hpp"
 #include "config.hpp"

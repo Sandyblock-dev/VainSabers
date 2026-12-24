@@ -11,7 +11,6 @@ static modloader::ModInfo modInfo{MOD_ID, VERSION, 0};
 extern "C" void setup(CModInfo* info) noexcept {
   *info = modInfo.to_c();
   getConfig().Init(modInfo);
-  Paper::Logger::RegisterFileContextId(logger.tag);
   logger.info("VainSabers setup complete");
 }
 
