@@ -9,6 +9,7 @@
   "packageVersion": "1.40.8_7379",
   "description": "VainSabers native Quest port",
   "dependencies": [],
+  "modFiles": ["libvainsabers.so"],
   "libraryFiles": [],
   "fileCopies": [
     {

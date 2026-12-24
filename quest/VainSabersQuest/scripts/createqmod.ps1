@@ -2,13 +2,24 @@ param([string]$qmodName = "")
 
 $ErrorActionPreference = "Stop"
 
-& qpm s generate-modjson
-if ($LASTEXITCode -ne 0) { exit $LASTEXITCode }
+$templatePath = "./mod.template.json"
+if (-not (Test-Path $templatePath)) {
+    throw "mod.template.json was not found"
+}
+
+$template = Get-Content $templatePath -Raw | ConvertFrom-Json
+$template._QPVersion = "0.1.2"
+$template.name = "VainSabers"
+$template.id = "vainsabers"
+$template.author = "Vainstains"
+$template.version = "0.1.0"
+$template.packageId = "com.beatgames.beatsaber"
+$template.packageVersion = "1.40.8_7379"
+$template.modFiles = @("libvainsabers.so")
+$template.libraryFiles = @()
+$template | ConvertTo-Json -Depth 10 | Set-Content "./mod.json"
 
 $modJsonPath = "./mod.json"
-if (-not (Test-Path $modJsonPath)) {
-    throw "mod.json was not generated"
-}
 
 if ([string]::IsNullOrWhiteSpace($qmodName)) {
     $qmodName = "VainSabers"
