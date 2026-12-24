@@ -1,0 +1,57 @@
+name: Build VainSabers Quest
+
+on:
+  push:
+    paths:
+      - .github/workflows/build-quest.yml
+      - quest/VainSabersQuest/**
+  pull_request:
+    paths:
+      - quest/VainSabersQuest/**
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: quest/VainSabersQuest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Quest AssetBundle
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          projectPath: "VainSabers asset creation"
+          unityVersion: "2021.3.16f1"
+          buildMethod: CreateAssetBundles.BuildQuestAssetBundle
+          targetPlatform: Android
+          allowDirtyBuild: true
+
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install QPM
+        run: |
+          curl -L https://github.com/QuestPackageManager/QPM.CLI/releases/download/v1.5.12/qpm-linux-x64.zip -o /tmp/qpm.zip
+          unzip -o /tmp/qpm.zip -d /tmp/qpm
+          sudo install -m 0755 /tmp/qpm/qpm /usr/local/bin/qpm
+
+      - name: Restore dependencies
+        run: qpm restore
+
+      - name: Download NDK
+        run: qpm ndk download 27.3.13750724
+
+      - name: Build QMOD
+        run: qpm s qmod
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VainSabers-1.40.8_7379
+          path: quest/VainSabersQuest/VainSabers.qmod

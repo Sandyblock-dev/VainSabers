@@ -9,6 +9,13 @@ This is somewhat buggy in its current state. It works well once you get it going
 If you would like to see features added, please drop a suggestion in the discord server.
 If you personally want to help, feel free to make pull requests.
 
+## Quest rewrite
+
+The native Quest port project is under `quest/VainSabersQuest`.
+It targets Beat Saber `1.40.8_7379` and produces a Scotland2/QMOD package.
+See that directory's README and rewrite status for build instructions and
+the remaining native asset work.
+
 ### AI was used to help with developing this mod.
 Further: Major architecture and systems were designed by a human (me) and implementation was AI-assisted, human-reviewed, tested, and tweaked if necessary.
 If this bothers you, you are free to not use this mod.

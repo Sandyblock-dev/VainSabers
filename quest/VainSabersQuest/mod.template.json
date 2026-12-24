@@ -1,0 +1,20 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lauriethefish/QuestPatcher.QMod/main/QuestPatcher.QMod/Resources/qmod.schema.json",
+  "_QPVersion": "0.1.2",
+  "name": "VainSabers",
+  "id": "vainsabers",
+  "author": "Vainstains",
+  "version": "0.1.0",
+  "packageId": "com.beatgames.beatsaber",
+  "packageVersion": "1.40.8_7379",
+  "description": "VainSabers native Quest port",
+  "dependencies": [],
+  "libraryFiles": [],
+  "fileCopies": [
+    {
+      "name": "vs_assets",
+      "destination": "/sdcard/ModData/com.beatgames.beatsaber/Mods/VainSabers/vs_assets",
+      "overwrite": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/build/
+/extern/
+/shared/
+/ndkpath.txt
+/qpm.shared.json
+/*.qmod
