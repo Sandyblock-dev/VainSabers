@@ -3,7 +3,7 @@
 #include "config-utils/shared/config-utils.hpp"
 #include "UnityEngine/Color.hpp"
 
-DECLARE_CONFIG(VainSabersConfig) {
+DECLARE_CONFIG(Config) {
   CONFIG_VALUE(Enabled, bool, "Enabled", true);
   CONFIG_VALUE(BlurMS, int, "Blur Length (ms)", 16);
   CONFIG_VALUE(BlurSoftness, float, "Blur Softness", 0.8);
